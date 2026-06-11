@@ -703,10 +703,32 @@ section:nth-child(even) {
 
 /* Page hero (inner pages) */
 .page-hero {
-  background: linear-gradient(135deg, var(--ocean-deep), var(--jungle-mid));
+  position: relative;
   color: var(--white);
   padding: 3.5rem 0;
   text-align: center;
+  background-image: url('/images/hero-cayo-levantado.png');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 77, 104, 0.82) 0%,
+    rgba(27, 67, 50, 0.65) 60%,
+    rgba(10, 77, 104, 0.45) 100%
+  );
+  z-index: 0;
+}
+
+.page-hero .container {
+  position: relative;
+  z-index: 1;
 }
 
 .page-hero h1 {
@@ -719,6 +741,23 @@ section:nth-child(even) {
   max-width: 640px;
   margin: 0 auto;
   font-size: 1.1rem;
+}
+
+.page-hero .breadcrumb {
+  color: rgba(255, 255, 255, 0.8);
+  padding: 0 0 1rem;
+}
+
+.page-hero .breadcrumb a {
+  color: var(--ocean-light);
+}
+
+.page-hero .breadcrumb a:hover {
+  color: var(--white);
+}
+
+.page-hero .breadcrumb li + li::before {
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* Info boxes */
